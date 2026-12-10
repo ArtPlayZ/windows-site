@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'Размер: ' + (answers.size || '-') + '\n' +
         'Имя: ' + fd.get('name') + '\n' +
         'Телефон: ' + fd.get('phone');
-      alert('Спасибо! Мы свяжемся с вами в течение 15 минут.\n\n' + msg);
+      alert('Демонстрационный режим: заявка не отправлена и не сохраняется.');
       form.reset();
       step = 0; show();
     });
@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const leadForm = document.querySelector('#leadForm');
   if (leadForm) leadForm.addEventListener('submit', e => {
     e.preventDefault();
-    alert('Заявка отправлена. Менеджер перезвонит в течение 15 минут.');
+    alert('Демонстрационный режим: заявка не отправлена и не сохраняется.');
     leadForm.reset();
   });
 });
