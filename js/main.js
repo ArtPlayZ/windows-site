@@ -21,6 +21,11 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
     quiz.querySelectorAll('[data-next]').forEach(btn => btn.addEventListener('click', () => {
+      const currentKey = steps[step].dataset.key;
+      if (currentKey && !answers[currentKey]) {
+        alert('Выберите один из вариантов, прежде чем продолжить.');
+        return;
+      }
       if (step < steps.length - 1) { step++; show(); }
     }));
     quiz.querySelectorAll('[data-prev]').forEach(btn => btn.addEventListener('click', () => {
@@ -29,8 +34,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = quiz.querySelector('#quizForm');
     if (form) form.addEventListener('submit', e => {
       e.preventDefault();
-      alert('Демонстрационный режим: заявка не отправлена и не сохраняется.');
+      const labels = { type: 'Услуга', profile: 'Профиль', size: 'Размер' };
+      const summary = Object.keys(labels)
+        .map(key => labels[key] + ': ' + (answers[key] || 'не выбрано'))
+        .join('\\n');
+      alert('Демонстрационный результат:\\n' + summary + '\\n\\nЗаявка не отправлена и не сохраняется.');
       form.reset();
+      answers = {};
+      quiz.querySelectorAll('.quiz-opt.selected').forEach(opt => opt.classList.remove('selected'));
       step = 0; show();
     });
     show();
