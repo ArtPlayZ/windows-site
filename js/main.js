@@ -29,13 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = quiz.querySelector('#quizForm');
     if (form) form.addEventListener('submit', e => {
       e.preventDefault();
-      const fd = new FormData(form);
-      const msg = 'Заявка с квиза:\n' +
-        'Тип: ' + (answers.type || '-') + '\n' +
-        'Профиль: ' + (answers.profile || '-') + '\n' +
-        'Размер: ' + (answers.size || '-') + '\n' +
-        'Имя: ' + fd.get('name') + '\n' +
-        'Телефон: ' + fd.get('phone');
       alert('Демонстрационный режим: заявка не отправлена и не сохраняется.');
       form.reset();
       step = 0; show();
